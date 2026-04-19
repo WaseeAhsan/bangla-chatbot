@@ -1,0 +1,143 @@
+:root {
+  --bg-start: #f8fbff;
+  --bg-end: #eaf1ff;
+  --card-bg: #ffffff;
+  --text-main: #102138;
+  --text-muted: #5f6f86;
+  --brand: #1e63ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Hind Siliguri", sans-serif;
+  color: var(--text-main);
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(6px);
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.orb-1 {
+  width: 320px;
+  height: 320px;
+  top: -80px;
+  left: -60px;
+  background: radial-gradient(circle at 30% 30%, #85b6ff, #d8e8ff);
+}
+
+.orb-2 {
+  width: 360px;
+  height: 360px;
+  bottom: -100px;
+  right: -80px;
+  background: radial-gradient(circle at 65% 40%, #9dd6c9, #dff3ed);
+}
+
+.chat-card {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 95vw);
+  padding: 28px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--card-bg) 88%, #eef5ff 12%);
+  border: 1px solid #d5e4ff;
+  animation: riseIn 0.45s ease-out;
+}
+
+.title {
+  font-size: clamp(1.5rem, 2.7vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.form-control {
+  border-color: #c5d8ff;
+}
+
+.form-control:focus {
+  border-color: #8db2ff;
+  box-shadow: 0 0 0 0.25rem rgba(30, 99, 255, 0.15);
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #1e63ff, #2e7cff);
+  border-color: transparent;
+}
+
+.status-text {
+  color: var(--text-muted);
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.response-panel {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  min-height: 130px;
+  background: #f8fbff;
+  border: 1px solid #d8e6ff;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.meta-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #24446c;
+  background: #eef4ff;
+  border: 1px solid #d6e4ff;
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 576px) {
+  .chat-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+}
